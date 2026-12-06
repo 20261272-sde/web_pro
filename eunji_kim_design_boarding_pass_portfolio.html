@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EUNJI KIM — Design Boarding Pass Portfolio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+/* 07장 @import 구글 웹폰트 */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+/* 3주차 34장 부드러운 스크롤 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 13장 :root 가상 클래스 & CSS 변수 */
+:root {
+  --paper: #F7F9FB;
+  --card: #FFFFFF;
+  --ink: #162B36;
+  --muted: #526A77;
+  --line: #D3DDEA;
+  --accent: #2B91AD;
+  --accent-dark: #237890;
+  --blush: #FFDAD8;
+  --aqua: #CDECEF;
+  --lime: #D8F4C0;
+}
+
+/* 06장 전체 선택자, 08장 box-sizing */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', 'Apple SD Gothic Neo', sans-serif;
+}
+
+/* 티켓 오픈 전 스크롤 잠금 (08장 overflow: hidden, 3주차 visibility: hidden) */
+body.ticket-locked {
+  height: 100vh;
+  overflow: hidden;
+}
+
+body.ticket-locked .header-nav {
+  opacity: 0.35;
+  visibility: hidden;
+}
+
+.accent-text { color: var(--accent); }
+
+.container {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-block {
+  padding-top: 84px;
+  padding-bottom: 52px;
+}
+
+.works-section {
+  padding-top: 112px;
+  padding-bottom: 72px;
+}
+
+.badge-aqua { background-color: var(--aqua); color: var(--ink); }
+.badge-lime { background-color: var(--lime); color: var(--ink); }
+.badge-blush { background-color: var(--blush); color: var(--ink); }
+.badge-mist { background-color: var(--line); color: var(--ink); }
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.section-heading {
+  font-size: 30px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+/* 09장 linear-gradient 형광펜 하이라이트 */
+.title-highlight {
+  background: linear-gradient(transparent 62%, var(--aqua) 62%);
+  padding: 0 4px;
+}
+
+/* 08장 position: fixed, 11장 display: flex, 3주차 scrolled */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(247, 249, 251, 0.94);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.site-header.scrolled {
+  background-color: #FFFFFF;
+  box-shadow: 0 4px 18px rgba(22, 43, 54, 0.08);
+}
+
+.header-left,
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-btn {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.brand-btn:hover .brand-dot { transform: scale(1.25); }
+
+.flight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+@keyframes livePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.45; }
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+/* 비행 경로 스테퍼 */
+.flight-stepper { display: flex; align-items: center; }
+
+.stepper-node {
+  position: relative;
+  text-decoration: none;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.node-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--line);
+  border: 1px solid var(--muted);
+  transition: all 0.25s ease;
+}
+
+.stepper-node.active .node-dot {
+  width: 11px;
+  height: 11px;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(43, 145, 173, 0.2);
+}
+
+.stepper-node:hover .node-dot {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.node-tooltip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, 4px);
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: var(--ink);
+  color: #FFFFFF;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.stepper-node:hover .node-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.stepper-line {
+  width: 24px;
+  border-top: 1px dashed var(--muted);
+  opacity: 0.5;
+}
+
+/* 1. 티켓 포털 섹션 (14장 perspective, transform, transition) */
+.portal-track {
+  position: relative;
+  min-height: 92vh;
+  padding: 128px 24px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.portal-sticky {
+  position: relative;
+  width: 100%;
+  max-width: 1152px;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 뒤편: 대표 활동 */
+.behind-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 24px;
+  opacity: 0.15;
+  transform: scale(0.88);
+  transition: all 1.1s ease;
+}
+
+.behind-stage.open {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.behind-header { margin-bottom: 24px; }
+
+/* 12장 CSS Grid */
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.preview-card {
+  background-color: var(--card);
+  border: 1px solid var(--ink);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: transform 0.45s ease, opacity 0.45s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.behind-stage.open .preview-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.behind-stage.open .preview-card:nth-child(1) { transition-delay: 0.12s; }
+.behind-stage.open .preview-card:nth-child(2) { transition-delay: 0.22s; }
+.behind-stage.open .preview-card:nth-child(3) { transition-delay: 0.32s; }
+
+.preview-card-link:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 6px 8px 0 var(--aqua), 0 12px 24px rgba(22, 43, 54, 0.08);
+  transition-delay: 0s;
+}
+
+.preview-card-link .card-foot span { transition: transform 0.2s ease, color 0.2s ease; }
+
+.preview-card-link:hover .card-foot span {
+  transform: translateX(3px);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.preview-card h3 { font-size: 20px; margin-bottom: 6px; }
+.preview-card p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+.card-top,
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-top { margin-bottom: 14px; }
+
+.card-foot {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.card-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* 앞편: 2조각 티켓 포털 (14장 3D 원근감 + 절취선 양문 열림) */
+.ticket-portal-layer {
+  position: absolute;
+  z-index: 10;
+  width: min(860px, 92vw);
+  perspective: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: rotate(-3.5deg) scale(1);
+  transition: transform 1.1s ease, opacity 1.1s ease, visibility 0s linear 0s;
+}
+
+.ticket-portal-layer.open {
+  transform: rotate(0deg) scale(1.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 1.1s ease, opacity 1.1s ease, visibility 0s linear 1.1s;
+}
+
+.ticket-shell {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  transition: transform 0.35s ease;
+}
+
+.ticket-shell:hover { transform: translateY(-5px); }
+
+.ticket-left {
+  grid-column: span 8;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+  padding: 16px 0 16px 16px;
+  box-shadow: -8px 20px 34px rgba(22, 43, 54, 0.12);
+  transition: all 1.2s ease;
+}
+
+.ticket-right {
+  grid-column: span 4;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  padding: 16px 16px 16px 0;
+  box-shadow: 8px 20px 34px rgba(22, 43, 54, 0.12);
+  transition: all 1.2s ease;
+}
+
+.ticket-portal-layer.open .ticket-left {
+  transform: translateX(-75vw) rotate(-10deg) rotateY(28deg);
+  opacity: 0;
+}
+
+.ticket-portal-layer.open .ticket-right {
+  transform: translateX(65vw) rotate(12deg) rotateY(-30deg);
+  opacity: 0;
+}
+
+.ticket-left-inner {
+  height: 100%;
+  border: 1px solid rgba(22, 43, 54, 0.2);
+  border-right: none;
+  display: flex;
+}
+
+.ticket-serial-col {
+  width: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0;
+  border-right: 1px solid rgba(22, 43, 54, 0.15);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.rotated-serial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  transform: rotate(-90deg);
+  white-space: nowrap;
+}
+
+.serial-star { color: var(--accent); font-size: 12px; }
+
+.ticket-main-body {
+  flex: 1;
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ticket-title-block { text-align: center; }
+
+.ticket-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.ticket-h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.slash { color: var(--accent); font-weight: 400; }
+
+.ticket-quote {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 6px;
+  min-height: 22px;
+}
+
+.ticket-route {
+  border-top: 1px solid rgba(22, 43, 54, 0.15);
+  border-bottom: 1px solid rgba(22, 43, 54, 0.15);
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.route-label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.route-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.route-end { text-align: right; }
+
+.route-line-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.route-dot-start { width: 6px; height: 6px; border-radius: 50%; background-color: var(--ink); }
+.route-dot-end { width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent); }
+.route-dashed { flex: 1; position: relative; border-top: 1px dashed rgba(22, 43, 54, 0.4); }
+
+.route-plane {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  transform: translateX(-50%);
+  background-color: var(--card);
+  padding: 0 6px;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.ticket-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 14px;
+  font-size: 12px;
+}
+
+.meta-item { display: flex; align-items: center; gap: 6px; }
+.meta-wide { grid-column: span 2; }
+.meta-key { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
+.meta-val {
+  font-family: 'JetBrains Mono', 'Inter', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-weight: 500;
+}
+.ticket-shell:hover .meta-val { font-weight: 800; }
+.meta-val-serif { font-family: 'Cormorant Garamond', serif; font-size: 14px; }
+
+.ticket-right-inner {
+  height: 100%;
+  border: 1px solid rgba(22, 43, 54, 0.2);
+  border-left: 1.5px dashed rgba(22, 43, 54, 0.35);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 10px;
+}
+
+.stub-meta {
+  width: 100%;
+  border-bottom: 1px solid rgba(22, 43, 54, 0.15);
+  padding-bottom: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+
+.stub-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+
+.stub-barcode {
+  width: 100%;
+  padding: 10px 12px 8px;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.barcode-bars {
+  width: 100%;
+  height: 36px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 3px;
+}
+
+.barcode-bars span { display: block; background-color: var(--ink); border-radius: 1px; }
+.barcode-bars .accent-bar { background-color: var(--accent); }
+.bar-w1 { width: 2px; }
+.bar-w2 { width: 4px; }
+.bar-w3 { width: 6px; }
+.bar-w4 { width: 8px; }
+
+.barcode-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.stub-cta { width: 100%; }
+
+.stub-note {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+@keyframes checkinPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(43, 145, 173, 0.38); }
+  50% { box-shadow: 0 0 0 7px rgba(43, 145, 173, 0); }
+}
+
+.checkin-btn {
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: #FFFFFF;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  animation: checkinPulse 2s ease-in-out infinite;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.checkin-btn:hover { background-color: var(--ink); transform: translateY(-1px); }
+
+@keyframes floatArrow {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+.float-arrow { display: inline-block; animation: floatArrow 1.5s ease-in-out infinite; }
+
+.scroll-prompt {
+  display: inline-block;
+  text-align: center;
+  margin-top: 22px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background-color: var(--card);
+  border: 1px solid var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink);
+  box-shadow: 0 6px 16px rgba(43, 145, 173, 0.12);
+  transition: opacity 0.4s ease;
+}
+
+.scroll-prompt strong { color: var(--accent); }
+.ticket-portal-layer.open .scroll-prompt { opacity: 0; }
+
+/* 1-2. 에디토리얼 마키 티커 (14장 @keyframes) */
+.marquee-strip {
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background-color: var(--card);
+  padding: 14px 0;
+}
+
+@keyframes marqueeMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  animation: marqueeMove 26s linear infinite;
+}
+
+.marquee-star { color: var(--accent); }
+
+/* 2. FEATURED SPOTLIGHT (3주차 Swiper + 12장 Bento Grid) */
+.spotlight-swiper {
+  width: 100%;
+}
+
+.spotlight-bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.spotlight-main {
+  grid-column: span 7;
+  background-color: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.spotlight-title {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+
+.spotlight-lead {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-link-chip {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background-color: var(--paper);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-link-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.spotlight-proof {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.proof-box {
+  flex: 1;
+  background-color: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.proof-aqua { background-color: var(--aqua); }
+.proof-lime { background-color: var(--lime); }
+.proof-blush { background-color: var(--blush); }
+
+.proof-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.proof-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 4px 0 2px;
+}
+
+.proof-box p {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.swiper-controls-bar {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.swiper-controls-bar .swiper-pagination {
+  position: static;
+  width: auto;
+  text-align: left;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: var(--accent);
+}
+
+.swiper-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.swiper-nav-btns .swiper-button-prev,
+.swiper-nav-btns .swiper-button-next {
+  position: static;
+  margin-top: 0;
+  width: 36px;
+  height: 36px;
+}
+
+.swiper-nav-btns .swiper-button-prev::after,
+.swiper-nav-btns .swiper-button-next::after {
+  display: none;
+}
+
+/* 3. 프로젝트 아카이브 2열 그리드 */
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.filter-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background-color: var(--card);
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover { border-color: var(--ink); }
+
+.filter-btn.active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.work-ticket {
+  background-color: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.work-ticket:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 10px 0 var(--accent);
+}
+
+.work-ticket:hover .card-year {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.work-content-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.work-text { flex: 1; }
+.work-text h3 { font-size: 20px; font-weight: 800; }
+.work-sub { font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 2px; }
+.work-prob { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 8px; }
+
+.work-thumb {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, var(--paper), var(--aqua));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: border-color 0.2s ease;
+}
+
+.work-ticket:nth-child(even) .work-thumb {
+  background: linear-gradient(135deg, var(--paper), var(--lime));
+}
+
+.work-ticket:hover .work-thumb { border-color: var(--accent); }
+
+.work-foot {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.work-metric {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--paper);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.arrow-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  background-color: var(--card);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.arrow-btn:hover { background-color: var(--ink); color: #FFFFFF; }
+.arrow-btn-primary { background-color: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+/* 4. FIELD NOTES TAB (2주차 탭 메뉴) */
+.tab-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background-color: var(--paper);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.field-tab-panel {
+  margin-top: 20px;
+  padding: 22px;
+  border-radius: 16px;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.tab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.tab-col h4 {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 10px 0 8px;
+}
+
+.tab-col p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* 5. ABOUT, SKILLS, TIMELINE & PROCESS */
+.panel-box {
+  background-color: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 24px;
+  padding: 28px 32px;
+}
+
+.bento-about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.bento-main {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 26px rgba(22, 43, 54, 0.04);
+}
+
+.bento-kpi-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kpi-card {
+  flex: 1;
+  background-color: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 24px rgba(22, 43, 54, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.kpi-card:hover { transform: translateY(-3px); box-shadow: 6px 8px 0 var(--aqua); }
+.kpi-lime:hover { box-shadow: 6px 8px 0 var(--lime); }
+
+.kpi-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.kpi-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+  margin: 8px 0 6px;
+}
+
+.kpi-unit { font-size: 18px; color: var(--accent); margin-left: 2px; }
+.kpi-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+.about-desc { font-size: 14.5px; color: var(--muted); line-height: 1.7; margin-top: 14px; max-width: 72ch; }
+
+.about-footer {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.pill-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.location-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); display: flex; gap: 12px; }
+
+.two-col-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.panel-title { font-size: 22px; font-weight: 800; margin-top: 4px; margin-bottom: 18px; }
+
+.stack-list { display: flex; flex-direction: column; gap: 14px; }
+.stack-item { padding: 16px; border-radius: 16px; background-color: var(--paper); border: 1px solid var(--line); }
+.stack-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.stack-item p { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+
+.mini-badge,
+.time-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.timeline-list { display: flex; flex-direction: column; gap: 14px; }
+.timeline-row { display: flex; align-items: flex-start; gap: 14px; padding-bottom: 14px; border-bottom: 1px dashed var(--line); }
+.timeline-last { border-bottom: none; padding-bottom: 0; }
+.timeline-row h4 { font-size: 14px; font-weight: 700; }
+.timeline-row p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+.process-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 22px; }
+.process-hint { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+
+.step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+.step-card {
+  text-align: left;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background-color: var(--card);
+  transition: all 0.2s ease;
+}
+
+.step-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+.step-card.active { background-color: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+.step-num { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--accent); }
+.step-card strong { display: block; font-size: 15px; margin-top: 4px; }
+.step-card p { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+.step-card.active p { color: var(--line); }
+
+.step-detail-box {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--paper);
+  border: 1px dashed var(--line);
+  font-size: 13.5px;
+}
+
+/* 6. 푸터 & 플로팅 맨 위로 버튼 & 모달 & 토스트 */
+.footer-block { padding-top: 48px; padding-bottom: 72px; }
+
+.footer-banner {
+  background-color: var(--ink);
+  color: var(--paper);
+  border-radius: 24px;
+  padding: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.stamp-badge {
+  display: inline-block;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+  transform: rotate(-2.5deg);
+  transition: transform 0.25s ease;
+}
+
+.footer-banner:hover .stamp-badge { transform: rotate(0deg) scale(1.06); }
+.footer-title { font-size: 28px; font-weight: 800; }
+.footer-sub { font-size: 13.5px; color: var(--line); margin-top: 8px; }
+.footer-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.btn-primary,
+.btn-outline,
+.btn-dark {
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-primary { background-color: var(--accent); border: none; color: #FFFFFF; }
+.btn-primary:hover { background-color: var(--accent-dark); }
+.btn-outline { background: transparent; border: 1px solid var(--muted); color: #FFFFFF; }
+.btn-outline:hover { border-color: #FFFFFF; }
+.btn-dark { padding: 8px 16px; background-color: var(--ink); border: none; color: #FFFFFF; font-size: 12px; }
+.btn-dark:hover { background-color: var(--accent); }
+
+/* 3주차 34장 플로팅 맨 위로 버튼 */
+.floating-top-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background-color: var(--card);
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(22, 43, 54, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease;
+}
+
+.floating-top-btn.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.floating-top-btn:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+  transform: translateY(-3px);
+}
+
+/* 3주차 24장 모달 열기/닫기 전환 */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  background-color: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  max-width: 560px;
+  width: 100%;
+  padding: 28px;
+  transform: translateY(24px) scale(0.96);
+  transition: transform 0.3s ease;
+}
+
+.modal-backdrop.open .modal-box {
+  transform: translateY(0) scale(1);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.modal-title { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  background: none;
+  font-weight: 700;
+}
+
+.modal-body { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; font-size: 13.5px; }
+.modal-section { padding: 12px 14px; border-radius: 12px; background-color: var(--paper); border: 1px solid var(--line); }
+.modal-section strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); margin-bottom: 4px; }
+.modal-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+.modal-link-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.modal-link-chip:hover { background-color: var(--accent); color: #FFFFFF; }
+
+.modal-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-metrics { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); font-weight: 700; }
+
+.toast-msg {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background-color: var(--ink);
+  color: #FFFFFF;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease;
+}
+
+.toast-msg.show { opacity: 1; visibility: visible; }
+
+/* 3주차 31장 스크롤 등장 애니메이션 */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 10장 반응형 미디어 쿼리 */
+@media screen and (max-width: 768px) {
+  .section-heading { font-size: 24px; }
+  .ticket-h1 { font-size: 26px; }
+  .footer-title { font-size: 22px; }
+  .site-header { padding: 12px 16px; }
+  .flight-badge { display: none; }
+  .preview-grid,
+  .ticket-grid,
+  .two-col-grid,
+  .step-grid,
+  .bento-about-grid,
+  .tab-grid {
+    grid-template-columns: 1fr;
+  }
+  .bento-main,
+  .spotlight-main,
+  .spotlight-proof {
+    grid-column: span 12;
+  }
+  .ticket-left,
+  .ticket-right {
+    grid-column: span 12;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .ticket-left-inner,
+  .ticket-right-inner {
+    border: 1px solid rgba(22, 43, 54, 0.2);
+  }
+  .ticket-serial-col { display: none; }
+  .work-content-row { flex-direction: column; align-items: flex-start; }
+  .work-thumb { width: 100%; height: 64px; }
+}
+
+  </style>
+</head>
+<body class="ticket-locked">
+
+  <!-- 상단 고정 헤더 & 비행 경로 스테퍼 (03장 header/nav, 04장 #앵커 링크, 3주차 scrolled) -->
+  <header class="site-header">
+    <div class="header-left">
+      <a href="#portal-track" id="topReplayBtn" class="brand-btn">
+        <span class="brand-dot"></span>
+        <span class="brand-title">EUNJI KIM · SDE</span>
+      </a>
+      <span class="flight-badge"><span class="live-dot"></span>BOARDING · 2026</span>
+    </div>
+
+    <nav class="header-nav">
+      <div id="flightStepper" class="flight-stepper">
+        <a href="#portal-track" data-step-nav="0" class="stepper-node active">
+          <span class="node-dot"></span>
+          <span class="node-tooltip">01 · Ticket</span>
+        </a>
+        <span class="stepper-line"></span>
+        <a href="#spotlight-section" data-step-nav="1" class="stepper-node">
+          <span class="node-dot"></span>
+          <span class="node-tooltip">02 · Spotlight</span>
+        </a>
+        <span class="stepper-line"></span>
+        <a href="#works-section" data-step-nav="2" class="stepper-node">
+          <span class="node-dot"></span>
+          <span class="node-tooltip">03 · Archive</span>
+        </a>
+        <span class="stepper-line"></span>
+        <a href="#about-section" data-step-nav="3" class="stepper-node">
+          <span class="node-dot"></span>
+          <span class="node-tooltip">04 · About &amp; Skills</span>
+        </a>
+        <span class="stepper-line"></span>
+        <a href="#contact-section" data-step-nav="4" class="stepper-node">
+          <span class="node-dot"></span>
+          <span class="node-tooltip">05 · Contact</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 1. HERO: 기울어진 2조각 티켓 게이트 & 대표 활동 -->
+  <section id="portal-track" class="portal-track">
+    <div class="portal-sticky">
+
+      <!-- 뒤편: 체크인 후 선명하게 드러나는 대표 활동 3선 -->
+      <div id="behindStage" class="behind-stage">
+        <div class="behind-header">
+          <p class="eyebrow">SIGNATURE ACTIVITIES · 대표 활동</p>
+          <h2 class="section-heading"><span class="title-highlight">다정한 공학</span>으로 설계한 디자인 여정</h2>
+        </div>
+
+        <div class="preview-grid">
+          <a href="#works-section" class="preview-card preview-card-link" data-jump-cat="ux" data-jump-project="pic-tour">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-aqua">GATE 01 · UX SERVICE</span>
+                <span class="card-year">2026</span>
+              </div>
+              <h3>Pic-Tour (픽투어)</h3>
+              <p>검색 피로도를 줄이고 사진 직관만으로 여행지를 매칭해 보딩패스를 발권하는 웹 플랫폼</p>
+            </div>
+            <div class="card-foot">
+              <strong class="accent-text">발권 완료율 90%</strong>
+              <span>아카이브에서 보기 →</span>
+            </div>
+          </a>
+
+          <a href="#works-section" class="preview-card preview-card-link" data-jump-cat="ai" data-jump-project="revive">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-lime">GATE 02 · AI BRAND</span>
+                <span class="card-year">2026</span>
+              </div>
+              <h3>re:vive</h3>
+              <p>AI 탄소 저감량 데이터에 따라 11개 노드가 뫼비우스 띠로 채워지는 플렉서블 로고·업사이클링 브랜드</p>
+            </div>
+            <div class="card-foot">
+              <strong class="accent-text">다정한 공학</strong>
+              <span>아카이브에서 보기 →</span>
+            </div>
+          </a>
+
+          <a href="#works-section" class="preview-card preview-card-link" data-jump-cat="universal" data-jump-project="universal-exhibition">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-blush">GATE 03 · UNIVERSAL</span>
+                <span class="card-year">ARCHIVE</span>
+              </div>
+              <h3>Universal &amp; Graphic</h3>
+              <p>유니버설 디자인 전시 기획, 자판기·일상 사물 리디자인, 브로슈어와 굿즈까지 확장된 조형 경험</p>
+            </div>
+            <div class="card-foot">
+              <strong class="accent-text">EXHIBITION · PRINT</strong>
+              <span>아카이브에서 보기 →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 앞편: 기울어진 2조각 티켓 게이트 -->
+      <div id="ticketPortal" class="ticket-portal-layer">
+        <div id="ticketShell" class="ticket-shell">
+
+          <!-- 왼쪽 티켓 본체 -->
+          <div id="ticketLeft" class="ticket-left">
+            <div class="ticket-left-inner">
+              <div class="ticket-serial-col">
+                <span class="rotated-serial">NO. 2026</span>
+                <span class="serial-star">✦</span>
+                <span class="rotated-serial">ADMIT</span>
+              </div>
+
+              <div class="ticket-main-body">
+                <div class="ticket-title-block">
+                  <p class="ticket-kicker">WELCOME TO THE DESIGN PREMIERE</p>
+                  <h1 class="ticket-h1">Eunji Kim <span class="slash">/</span> Service Design</h1>
+                  <p class="ticket-quote">“<span id="typedQuote">기술과 사람을 다정하게 잇는 여정으로 초대합니다</span>”</p>
+                </div>
+
+                <div class="ticket-route">
+                  <div>
+                    <span class="route-label">FROM</span>
+                    <strong class="route-code">PROBLEM</strong>
+                  </div>
+                  <div class="route-line-wrap">
+                    <span class="route-dot-start"></span>
+                    <span class="route-dashed">
+                      <span class="route-plane">✈</span>
+                    </span>
+                    <span class="route-dot-end"></span>
+                  </div>
+                  <div class="route-end">
+                    <span class="route-label">TO</span>
+                    <strong class="route-code accent-text">SOLUTION</strong>
+                  </div>
+                </div>
+
+                <div class="ticket-meta-grid">
+                  <div class="meta-item">
+                    <span class="meta-icon">📅</span>
+                    <span class="meta-key">DATE:</span>
+                    <strong class="meta-val">2026 · PORTFOLIO</strong>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-icon">🎓</span>
+                    <span class="meta-key">MAJOR:</span>
+                    <strong class="meta-val">서비스디자인공학</strong>
+                  </div>
+                  <div class="meta-item meta-wide">
+                    <span class="meta-icon">✒️</span>
+                    <span class="meta-key">TOOLS:</span>
+                    <em class="meta-val-serif">Figma, AI Prototyping &amp; Interactive Web</em>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 오른쪽 티켓 스텁 -->
+          <div id="ticketRight" class="ticket-right">
+            <div id="tearLineBorder" class="ticket-right-inner">
+              <div class="stub-meta">
+                <div class="stub-row">
+                  <span>GATE</span>
+                  <strong>01 — ARCHIVE</strong>
+                </div>
+                <div class="stub-row">
+                  <span>BOARDING</span>
+                  <strong class="accent-text">NOW OPEN</strong>
+                </div>
+              </div>
+
+              <div class="stub-barcode">
+                <div class="barcode-bars">
+                  <span class="bar-w3"></span>
+                  <span class="bar-w1"></span>
+                  <span class="bar-w2"></span>
+                  <span class="bar-w1"></span>
+                  <span class="bar-w4 accent-bar"></span>
+                  <span class="bar-w1"></span>
+                  <span class="bar-w2"></span>
+                  <span class="bar-w3"></span>
+                  <span class="bar-w1"></span>
+                  <span class="bar-w2 accent-bar"></span>
+                  <span class="bar-w1"></span>
+                  <span class="bar-w3"></span>
+                  <span class="bar-w1"></span>
+                  <span class="bar-w2"></span>
+                </div>
+                <span class="barcode-code">2026 · SDE · 01</span>
+              </div>
+
+              <div class="stub-cta">
+                <p class="stub-note">See you inside the journey!</p>
+                <button id="boardNowBtn" type="button" class="checkin-btn">
+                  <span>CHECK-IN · 입장하기</span>
+                  <span class="float-arrow">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <p id="scrollPrompt" class="scroll-prompt">✈ 티켓을 클릭하거나 <strong>CHECK-IN · 입장하기</strong>를 눌러보세요</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 1-2. 에디토리얼 마키 티커 (14장 @keyframes 무한 흐르는 키워드 바) -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>SERVICE DESIGN ENGINEERING</span>
+      <span class="marquee-star">✦</span>
+      <span>UX RESEARCH &amp; PROOF</span>
+      <span class="marquee-star">✦</span>
+      <span>AI PROTOTYPING · VIBE CODING</span>
+      <span class="marquee-star">✦</span>
+      <span>UNIVERSAL &amp; EDITORIAL DESIGN</span>
+      <span class="marquee-star">✦</span>
+      <span>DESIGN TO LIVE CODE</span>
+      <span class="marquee-star">✦</span>
+      <span>SERVICE DESIGN ENGINEERING</span>
+      <span class="marquee-star">✦</span>
+      <span>UX RESEARCH &amp; PROOF</span>
+      <span class="marquee-star">✦</span>
+      <span>AI PROTOTYPING · VIBE CODING</span>
+      <span class="marquee-star">✦</span>
+      <span>UNIVERSAL &amp; EDITORIAL DESIGN</span>
+      <span class="marquee-star">✦</span>
+      <span>DESIGN TO LIVE CODE</span>
+      <span class="marquee-star">✦</span>
+    </div>
+  </div>
+
+  <!-- 2. FEATURED SPOTLIGHT (3주차 Swiper 슬라이더 기반 핵심 케이스 스터디) -->
+  <section id="spotlight-section" class="container reveal section-block">
+    <div class="section-header-row">
+      <div>
+        <p class="eyebrow">FEATURED CASE STUDIES · SWIPER</p>
+        <h2 class="section-heading">핵심 <span class="title-highlight">대표 프로젝트</span> 스포트라이트</h2>
+      </div>
+      <span class="process-hint">SLIDE TO EXPLORE · 04</span>
+    </div>
+
+    <div class="swiper spotlight-swiper">
+      <div class="swiper-wrapper">
+
+        <!-- 슬라이드 1: Pic-Tour -->
+        <div class="swiper-slide">
+          <div class="spotlight-bento">
+            <div class="spotlight-main">
+              <div class="card-top">
+                <span class="badge badge-aqua">SPOTLIGHT 01 · UX / WEB PLATFORM</span>
+                <span class="card-year">2026 · LIVE WEB</span>
+              </div>
+              <h3 class="spotlight-title">Pic-Tour (픽투어) — 사진 직관 기반 감성 보딩패스 웹</h3>
+              <p class="spotlight-lead">
+                포털 사이트에서 여행지를 검색하는 데 평균 15분 이상 걸리는 텍스트 정보 과잉 문제를 해결하기 위해, 지역명을 가리고 순수 풍경 사진의 색감과 분위기만으로 취향을 매칭해 보딩패스를 발권하는 웹 플랫폼을 직접 구현·배포했습니다.
+              </p>
+              <div class="spotlight-actions">
+                <button type="button" class="btn-dark spotlight-modal-btn" data-open-id="pic-tour">케이스 스터디 전체 보기 ↗</button>
+                <a href="https://drive.google.com/open?id=1WEnd8wsXwd1eBrpLZYrLSX22C0IH2C4wrt9c6hDnvvo" target="_blank" class="btn-link-chip">기획서 원문 보기 ↗</a>
+              </div>
+            </div>
+            <div class="spotlight-proof">
+              <div class="proof-box proof-aqua">
+                <span class="proof-label">COMPLETION RATE</span>
+                <strong class="proof-val">90%</strong>
+                <p>2030 타깃 30여 명 테스트 발권 완료율</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">SEARCH TIME</span>
+                <strong class="proof-val">1~2분</strong>
+                <p>기존 15분 이상 탐색 시간을 직관 매칭으로 단축</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">DISCOVERY</span>
+                <strong class="proof-val">75%</strong>
+                <p>비수도권 숨은 명소를 새롭게 인지한 비율</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 슬라이드 2: re:vive -->
+        <div class="swiper-slide">
+          <div class="spotlight-bento">
+            <div class="spotlight-main">
+              <div class="card-top">
+                <span class="badge badge-lime">SPOTLIGHT 02 · AI / FLEXIBLE BRAND</span>
+                <span class="card-year">2026 · IDENTITY</span>
+              </div>
+              <h3 class="spotlight-title">re:vive (리바이브) — 탄소 저감량 연동 가변형 로고 시스템</h3>
+              <p class="spotlight-lead">
+                정적인 친환경 로고만으로는 지속적인 리사이클링 동기를 만들기 어렵다는 문제의식에서 출발해, AI가 측정한 탄소 저감량에 따라 11개 노드가 뫼비우스 띠 궤도를 따라 실시간으로 채워지는 플렉서블 브랜드 아이덴티티를 설계했습니다.
+              </p>
+              <div class="spotlight-actions">
+                <button type="button" class="btn-dark spotlight-modal-btn" data-open-id="revive">케이스 스터디 전체 보기 ↗</button>
+                <a href="https://drive.google.com/open?id=1KpwjNkI6W4Mv0nF8i8lMgMqXAuCM-Hy4zCddPk9ct90" target="_blank" class="btn-link-chip">브랜드 자료 보기 ↗</a>
+              </div>
+            </div>
+            <div class="spotlight-proof">
+              <div class="proof-box proof-lime">
+                <span class="proof-label">FLEXIBLE NODES</span>
+                <strong class="proof-val">11 Nodes</strong>
+                <p>유저 탄소 저감량 데이터에 반응하는 가변 궤도</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">MOTION TIMING</span>
+                <strong class="proof-val">0.3s</strong>
+                <p>미완성 결핍을 완성 욕구로 바꾸는 순차 드로잉</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">CORE VALUE</span>
+                <strong class="proof-val">다정한 공학</strong>
+                <p>기술 데이터와 인간 감성을 잇는 업사이클링 경험</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 슬라이드 3: 자판기 리디자인 -->
+        <div class="swiper-slide">
+          <div class="spotlight-bento">
+            <div class="spotlight-main">
+              <div class="card-top">
+                <span class="badge badge-aqua">SPOTLIGHT 03 · HARDWARE + WEB UX</span>
+                <span class="card-year">REDESIGN</span>
+              </div>
+              <h3 class="spotlight-title">자판기 리디자인 — 투명 기기 · QR 정량 배출 · 실시간 웹 연동</h3>
+              <p class="spotlight-lead">
+                기존 위생용품 자판기의 내부 잔량 파악 불가와 리필 비효율 문제를 해결하기 위해, 투명 케이스와 학생증 QR 정량 배출·분리형 기부함 하드웨어를 설계하고 포털 ID 연동 잔량·예약·기부 확인 웹 화면을 함께 구축했습니다.
+              </p>
+              <div class="spotlight-actions">
+                <button type="button" class="btn-dark spotlight-modal-btn" data-open-id="vending-redesign">케이스 스터디 전체 보기 ↗</button>
+                <a href="https://docs.google.com/document/d/1Wbi1xx6BDaQJ3VQb2mO9htoc1G7J7CZKwGts9yrK0Q8/edit" target="_blank" class="btn-link-chip">기획 문서 보기 ↗</a>
+              </div>
+            </div>
+            <div class="spotlight-proof">
+              <div class="proof-box proof-aqua">
+                <span class="proof-label">HARDWARE</span>
+                <strong class="proof-val">투명 + QR</strong>
+                <p>직관적 잔량 확인과 학생증 정량·기부 분리 배출</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">WEB PORTAL</span>
+                <strong class="proof-val">실시간 연동</strong>
+                <p>위치별 잔량 체크 및 개인별 사용·기부 수량 관리</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">APPROACH</span>
+                <strong class="proof-val">O2O 통합</strong>
+                <p>물리적 사물과 웹 인터페이스의 논리적 일치</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 슬라이드 4: Why not easy? & 인스타 빌드로그 -->
+        <div class="swiper-slide">
+          <div class="spotlight-bento">
+            <div class="spotlight-main">
+              <div class="card-top">
+                <span class="badge badge-blush">SPOTLIGHT 04 · OBJECT UX &amp; REELS</span>
+                <span class="card-year">BUILD LOG</span>
+              </div>
+              <h3 class="spotlight-title">Why not easy? — 일상 사물 UX 분석 &amp; 제작 릴스 아카이브</h3>
+              <p class="spotlight-lead">
+                어포던스가 무너진 일상 사물의 불편함과 서비스디자인공학의 피지컬 제작 과정을 쉽고 감각적으로 전달하기 위해, @whynot_ezi 매거진형 3열 피드 전략을 기획하고 실제 제작 과정 6편의 영상 클립을 아카이빙했습니다.
+              </p>
+              <div class="spotlight-actions">
+                <button type="button" class="btn-dark spotlight-modal-btn" data-open-id="whynot-instagram">케이스 스터디 전체 보기 ↗</button>
+                <a href="https://drive.google.com/drive/folders/16v6d0BnbpTDn8o3KTDLPq_oYkivci-dd" target="_blank" class="btn-link-chip">영상 폴더 바로가기 ↗</a>
+              </div>
+            </div>
+            <div class="spotlight-proof">
+              <div class="proof-box proof-blush">
+                <span class="proof-label">VIDEO CLIPS</span>
+                <strong class="proof-val">6편 수록</strong>
+                <p>실제 작업 녹화 및 릴스 소스 Drive 아카이브</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">FEED RULE</span>
+                <strong class="proof-val">3열 매거진</strong>
+                <p>일상 UX 분석과 과제 빌드로그의 시각 통일</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">IDENTITY</span>
+                <strong class="proof-val">Maker</strong>
+                <p>기획에서 실물 구현까지 이어지는 메이커 기록</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="swiper-controls-bar">
+        <div class="swiper-pagination"></div>
+        <div class="swiper-nav-btns">
+          <button type="button" class="swiper-button-prev arrow-btn">←</button>
+          <button type="button" class="swiper-button-next arrow-btn arrow-btn-primary">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 프로젝트 상세 아카이브 (전체 6개 한눈에 보는 2열 그리드 + 카테고리 필터) -->
+  <main id="works-section" class="container reveal section-block works-section">
+    <div class="section-header-row">
+      <div>
+        <p class="eyebrow">IN-DEPTH ARCHIVE · ALL PROJECTS</p>
+        <h2 class="section-heading">프로젝트 <span class="title-highlight">전체 아카이브</span></h2>
+      </div>
+
+      <div id="filterGroup" class="filter-group">
+        <button type="button" data-filter="all" class="filter-btn active">ALL (6)</button>
+        <button type="button" data-filter="ux" class="filter-btn">UX / SERVICE</button>
+        <button type="button" data-filter="redesign" class="filter-btn">REDESIGN</button>
+        <button type="button" data-filter="ai" class="filter-btn">AI / BRAND</button>
+        <button type="button" data-filter="universal" class="filter-btn">UNIVERSAL / GRAPHIC</button>
+      </div>
+    </div>
+
+    <div id="ticketGrid" class="ticket-grid"></div>
+  </main>
+
+  <!-- 4. FIELD NOTES & BUILD LOG (2주차 탭 메뉴 인터랙티브 전환) -->
+  <section id="field-notes-section" class="container reveal section-block">
+    <div class="panel-box">
+      <div class="process-head">
+        <div>
+          <p class="eyebrow">FIELD NOTES · DESIGN DECISIONS</p>
+          <h2 class="section-heading">영역별 <span class="title-highlight">설계 노트 &amp; 빌드로그</span></h2>
+        </div>
+        <div class="tab-btn-group">
+          <button type="button" class="tab-btn active" data-tab="0">UX · Pic-Tour</button>
+          <button type="button" class="tab-btn" data-tab="1">AI · re:vive</button>
+          <button type="button" class="tab-btn" data-tab="2">리디자인 · 빌드로그</button>
+          <button type="button" class="tab-btn" data-tab="3">유니버설 · 에디토리얼</button>
+        </div>
+      </div>
+
+      <div id="fieldTabPanel" class="field-tab-panel">
+        <div class="tab-grid">
+          <div class="tab-col">
+            <span class="mini-badge badge-aqua">CORE QUESTION</span>
+            <h4>“왜 여행지를 고르는 데만 15분 이상이 걸릴까?”</h4>
+            <p>기존 여행 앱의 과도한 리뷰와 텍스트 리스트 대신, 지역명을 가린 순수 풍경 사진의 색감과 분위기만으로 취향을 분석해 감성 보딩패스를 발권하는 역발상 플로우를 설계했습니다.</p>
+          </div>
+          <div class="tab-col">
+            <span class="mini-badge badge-lime">ENGINEERING &amp; VALIDATION</span>
+            <h4>GitHub Pages 배포 &amp; 30여 명 사용성 테스트</h4>
+            <p>시안에 멈추지 않고 직접 인터랙티브 웹을 배포해 2030 타깃 30여 명의 발권 완료율 90%, 탐색 시간 1~2분 단축, 비수도권 숨은 명소 인지율 75%를 확인했습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT ME (12장 벤토 그리드 2:1 비대칭) -->
+  <section id="about-section" class="container reveal section-block">
+    <div class="bento-about-grid">
+      <div class="panel-box bento-main">
+        <div>
+          <p class="eyebrow">PASSENGER PROFILE · ABOUT ME</p>
+          <h2 class="section-heading">“기술이 사람에게 닿는 <span class="title-highlight">가장 다정한 방식</span>을 설계합니다”</h2>
+          <p class="about-desc">
+            성신여자대학교 서비스디자인공학과에서 사용자 경험(UX)과 공학적 구현력을 함께 배우고 있습니다. 단순히 예쁜 화면을 그리는 데 그치지 않고, <strong>일상의 작은 불편을 포착해 직접 프로토타입과 웹 서비스로 구현하고 실제 사용자 데이터로 검증</strong>하는 전 과정을 즐깁니다.
+          </p>
+        </div>
+
+        <div class="about-footer">
+          <div class="tag-row">
+            <span class="pill-tag badge-aqua">#다정한_공학</span>
+            <span class="pill-tag badge-lime">#바이브코딩_직접구현</span>
+            <span class="pill-tag badge-blush">#데이터_기반_검증</span>
+          </div>
+          <div class="location-note">
+            <span>SERVICE DESIGN ENGINEERING</span>
+            <strong class="accent-text">OPEN TO COLLAB</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-kpi-col">
+        <div class="kpi-card kpi-aqua">
+          <span class="kpi-label">USABILITY PROOF · Pic-Tour</span>
+          <strong class="kpi-num">90%<span class="kpi-unit">+</span></strong>
+          <p class="kpi-desc">30여 명 테스트 발권 완료율 &amp; 탐색 시간 15분 → 1~2분 단축</p>
+        </div>
+        <div class="kpi-card kpi-lime">
+          <span class="kpi-label">DESIGN TO CODE · BUILD</span>
+          <strong class="kpi-num">6<span class="kpi-unit">건+</span></strong>
+          <p class="kpi-desc">UX·AI·유니버설 실물 리디자인 및 웹 직접 구현 아카이브</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SKILLS & TIMELINE -->
+  <section id="skills-section" class="container reveal section-block">
+    <div class="two-col-grid">
+      <div class="panel-box">
+        <p class="eyebrow">TOOLKIT &amp; AI WORKFLOW</p>
+        <h3 class="panel-title">사용 툴 &amp; 역량 스택</h3>
+
+        <div class="stack-list">
+          <div class="stack-item">
+            <div class="stack-top">
+              <strong>UI/UX &amp; VISUAL DESIGN</strong>
+              <span class="mini-badge badge-aqua">CORE</span>
+            </div>
+            <p>와이어프레임부터 인터랙티브 프로토타입, 브랜드·에디토리얼 그래픽까지 일관된 디자인 시스템을 구축합니다.</p>
+            <div class="chip-row">
+              <span class="chip">Figma</span>
+              <span class="chip">Adobe CC</span>
+              <span class="chip">Canva</span>
+            </div>
+          </div>
+
+          <div class="stack-item">
+            <div class="stack-top">
+              <strong>AI PROTOTYPING &amp; WEB BUILD</strong>
+              <span class="mini-badge badge-lime">VIBE CODING</span>
+            </div>
+            <p>AI를 설계 파트너로 활용해 아이디어를 빠르게 코드로 구현하고 실제 브라우저에 배포·테스트합니다.</p>
+            <div class="chip-row">
+              <span class="chip">Google AI Studio</span>
+              <span class="chip">HTML · CSS · JS</span>
+              <span class="chip">GitHub Pages</span>
+              <span class="chip">3D Simulation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <p class="eyebrow">FLIGHT LOG · TIMELINE</p>
+        <h3 class="panel-title">학력 · 수상 · 주요 이력</h3>
+
+        <div class="timeline-list">
+          <div class="timeline-row">
+            <span class="time-badge badge-aqua">2026 —</span>
+            <div>
+              <h4>성신여자대학교 서비스디자인공학과</h4>
+              <p>IT융합대학 소속 · UI/UX 기획, 인간공학, 피지컬 프로토타이핑 및 공학 설계 전공</p>
+            </div>
+          </div>
+
+          <div class="timeline-row">
+            <span class="time-badge badge-lime">2026.11</span>
+            <div>
+              <h4>한국관광콘텐츠랩 활용 우수사례 어워즈 출품</h4>
+              <p>플랫폼·서비스 부문 'Pic-Tour' 기획·개발·배포 및 30여 명 사용성 테스트(완료율 90%) 수행</p>
+            </div>
+          </div>
+
+          <div class="timeline-row">
+            <span class="time-badge badge-blush">2026</span>
+            <div>
+              <h4>Uxcel Design Thinking &amp; Vibe Coding 수료</h4>
+              <p>인터랙티브 UI/UX 커리큘럼 및 Design Thinking·Vibe Coding 기반 AI 프로토타이핑 역량 수료</p>
+            </div>
+          </div>
+
+          <div class="timeline-row timeline-last">
+            <span class="time-badge badge-mist">ARCHIVE</span>
+            <div>
+              <h4>유니버설 전시 · 코믹월드 부스 · 브로슈어 제작</h4>
+              <p>공간 시뮬레이션, 캐릭터 굿즈 시장조사 및 판매 부스 운영, 문화재 환수 다국어 브로슈어 디자인</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 작업 방식 (IN-FLIGHT PROCESS) -->
+  <section id="journey-section" class="container reveal section-block">
+    <div class="panel-box">
+      <div class="process-head">
+        <div>
+          <p class="eyebrow">IN-FLIGHT ROUTE</p>
+          <h2 class="section-heading">은지's 서비스디자인공학 작업 방식</h2>
+        </div>
+        <span class="process-hint">CLICK STEP TO INSPECT</span>
+      </div>
+
+      <div class="step-grid">
+        <button type="button" data-step="0" class="step-card active">
+          <span class="step-num">01 · DISCOVER</span>
+          <strong>일상의 불편 포착</strong>
+          <p>검색 피로도, 물리적 제약 등 사용자의 진짜 병목을 정의합니다.</p>
+        </button>
+        <button type="button" data-step="1" class="step-card">
+          <span class="step-num">02 · PROTOTYPE</span>
+          <strong>Figma &amp; AI 설계</strong>
+          <p>직관적인 플로우와 데이터 기반의 가변 시각 언어를 만듭니다.</p>
+        </button>
+        <button type="button" data-step="2" class="step-card">
+          <span class="step-num">03 · BUILD</span>
+          <strong>실제 웹 구현·배포</strong>
+          <p>시안에 머물지 않고 직접 코드로 구현해 살아있는 서비스를 배포합니다.</p>
+        </button>
+        <button type="button" data-step="3" class="step-card">
+          <span class="step-num">04 · VALIDATE</span>
+          <strong>사용성 테스트 검증</strong>
+          <p>실제 유저 테스트를 통해 이탈률과 완료율을 수치로 증명합니다.</p>
+        </button>
+      </div>
+
+      <div id="stepDetailBox" class="step-detail-box">
+        <strong class="accent-text">[STEP 01]</strong>
+        "왜 여행지를 고르는데 15분이나 걸릴까?"라는 질문에서 Pic-Tour가 출발했고, "손을 쓰지 못하는 상황"에서 유니버설 디자인이 시작되었습니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ARRIVAL FOOTER -->
+  <footer id="contact-section" class="container reveal footer-block">
+    <div class="footer-banner">
+      <div>
+        <div class="stamp-badge">ARRIVAL · READY FOR COLLABORATION</div>
+        <h2 class="footer-title">다음 디자인 여정에 함께 탑승해 보실래요?</h2>
+        <p class="footer-sub">성신여자대학교 서비스디자인공학과 김은지 · UI/UX · AI Service Prototyping</p>
+      </div>
+
+      <div class="footer-actions">
+        <a href="mailto:07eunji@gmail.com" id="copyEmailBtn" class="btn-primary">07eunji@gmail.com 문의</a>
+        <a href="#portal-track" id="backToTopBtn" class="btn-outline">탑승권 다시 보기 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 맨 위로 플로팅 버튼 (3주차 34장 #top-btn) -->
+  <button id="top-btn" type="button" class="floating-top-btn">↑</button>
+
+  <!-- 상세 케이스 스터디 모달 -->
+  <div id="caseModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span id="modalGate" class="eyebrow"></span>
+          <h3 id="modalTitle" class="modal-title"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="modal-close">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <span id="modalMetrics" class="modal-metrics"></span>
+        <button id="modalDoneBtn" type="button" class="btn-dark">티켓 닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 안내 토스트 -->
+  <div id="toastMsg" class="toast-msg">이메일 창을 열었습니다! (07eunji@gmail.com)</div>
+
+  <!-- 3주차 39·48장 CDN 순서: 라이브러리 먼저 -> 내 portfolio_1.js 마지막 -->
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+// 1. 티켓 열기 / 다시 보기
+const portal = document.querySelector('#ticketPortal');
+const stage = document.querySelector('#behindStage');
+const steps = document.querySelectorAll('.stepper-node');
+
+function setStep(idx) {
+  steps.forEach((s) => s.classList.remove('active'));
+  document.querySelector(`[data-step-nav="${idx}"]`).classList.add('active');
+}
+
+function openTicket() {
+  portal.classList.add('open');
+  stage.classList.add('open');
+  document.querySelector('body').classList.remove('ticket-locked');
+}
+
+function closeTicket() {
+  setTimeout(() => {
+    portal.classList.remove('open');
+    stage.classList.remove('open');
+    document.querySelector('body').classList.add('ticket-locked');
+  }, 80);
+  setStep(0);
+}
+
+portal.addEventListener('click', openTicket);
+document.querySelector('#boardNowBtn').addEventListener('click', openTicket);
+document.querySelector('#topReplayBtn').addEventListener('click', closeTicket);
+document.querySelector('#backToTopBtn').addEventListener('click', closeTicket);
+
+steps.forEach((step) => {
+  step.addEventListener('click', () => {
+    steps.forEach((s) => s.classList.remove('active'));
+    step.classList.add('active');
+  });
+});
+
+// 2. 프로젝트 데이터 & 아카이브 필터링
+const projects = [
+  {
+    id: 'pic-tour',
+    gate: 'GATE 01 · UX / WEB SERVICE',
+    category: 'ux',
+    thumb: 'PIC-TOUR',
+    title: 'Pic-Tour (픽투어)',
+    sub: '"검색은 그만, 사진 보고 떠나요"',
+    badge: 'badge-aqua',
+    tags: ['UX Research', 'Interactive Web', 'GitHub Pages'],
+    metrics: '발권 완료율 90% · 탐색 1~2분 단축',
+    problem: '포털 사이트에서 여행지를 검색하는 데 평균 15분 이상 걸리며 발생하는 텍스트 정보 과잉과 선택 피로도.',
+    solution: '지역명·설명을 블라인드 처리하고 순수 풍경 사진의 색감과 분위기만으로 취향을 분석해 감성 보딩패스를 발권하는 웹 플랫폼을 직접 구현·배포했습니다.',
+    outcome: '2030 타깃 30여 명 대상 사용성 테스트에서 90% 이상 발권 완료율을 기록하고, 75%가 비수도권 숨은 명소를 새롭게 인지했습니다.',
+    links: [{ label: 'Pic-Tour 기획서 원문 ↗', url: 'https://drive.google.com/open?id=1WEnd8wsXwd1eBrpLZYrLSX22C0IH2C4wrt9c6hDnvvo' }]
+  },
+  {
+    id: 'revive',
+    gate: 'GATE 02 · AI / BRAND IDENTITY',
+    category: 'ai',
+    thumb: 're:vive',
+    title: 're:vive (리바이브)',
+    sub: '탄소 저감량 데이터 기반 플렉서블 로고',
+    badge: 'badge-lime',
+    tags: ['Flexible Logo', 'AI Upcycling', 'Brand System'],
+    metrics: '11개 노드 · 0.3초 도미노 순차 드로잉',
+    problem: '단순히 정적인 친환경 로고만으로는 유저의 지속적인 리사이클링 실천 동기를 자극하기 어려웠습니다.',
+    solution: 'AI가 측정한 탄소 저감량에 따라 주황색 유저 노드가 뫼비우스 띠 궤도를 따라 실시간으로 채워지는 가변형 로고타이프를 설계했습니다.',
+    outcome: '로고가 미완성 상태일 때 느껴지는 시각적 결핍을 완성 욕구로 전환해, 기술과 인간을 잇는 "다정한 공학" 아이덴티티를 확립했습니다.',
+    links: [{ label: 're:vive 브랜드 문서 ↗', url: 'https://drive.google.com/open?id=1KpwjNkI6W4Mv0nF8i8lMgMqXAuCM-Hy4zCddPk9ct90' }]
+  },
+  {
+    id: 'vending-redesign',
+    gate: 'GATE 03 · SERVICE REDESIGN',
+    category: 'redesign',
+    thumb: 'VENDING UX',
+    title: '자판기 리디자인 (수요·예약 연동)',
+    sub: '투명 자판기 + 실시간 잔량·기부 웹 서비스',
+    badge: 'badge-aqua',
+    tags: ['Hardware Redesign', 'QR Auth', 'Web Portal'],
+    metrics: '위치별 잔량 체크 · 개인 수량 관리 UI',
+    problem: '기존 위생용품 자판기는 내부 잔량 확인이 어렵고, 관리·리필 비효율과 사용량 불균형 문제가 반복되었습니다.',
+    solution: '투명 케이스와 학생증 QR 정량 배출·분리형 기부함으로 기기를 리디자인하고, 포털 ID 연동 개인별 사용·기부 수량 체크 웹 화면을 설계했습니다.',
+    outcome: '물리적 하드웨어와 실시간 위치·예약·자동 리필 알림 웹 서비스를 하나로 묶어 문제와 솔루션의 논리적 일치를 구현했습니다.',
+    links: [{ label: '자판기 리디자인 문서 ↗', url: 'https://docs.google.com/document/d/1Wbi1xx6BDaQJ3VQb2mO9htoc1G7J7CZKwGts9yrK0Q8/edit' }]
+  },
+  {
+    id: 'whynot-instagram',
+    gate: 'GATE 04 · UX REDESIGN & REELS',
+    category: 'redesign',
+    thumb: 'WHY NOT EASY?',
+    title: 'Why not easy? & 인스타 빌드로그',
+    sub: '@whynot_ezi 일상 사물 UX · 작업 영상 아카이브',
+    badge: 'badge-blush',
+    tags: ['Object UX', 'Instagram Reels', 'Build Log'],
+    metrics: '영상 6편 수록 · 3열 피드 전략 기획',
+    problem: '노먼 도어처럼 어포던스가 무너진 일상 사물의 불편함과 서비스디자인공학의 피지컬 제작 과정을 대중에게 쉽게 전달하고 싶었습니다.',
+    solution: '일상 UX 분석과 과제 빌드로그를 매거진형 3열 피드로 기획하고, 실제 작업 녹화·릴스 소스(6개 영상 클립)를 아카이빙했습니다.',
+    outcome: '개념 설명에 그치지 않고 실제 제작 과정 영상과 시각 통일 룰을 결합해 디자이너-메이커 정체성을 선명하게 기록했습니다.',
+    links: [
+      { label: 'Instagram 영상 폴더 열기 ↗', url: 'https://drive.google.com/drive/folders/16v6d0BnbpTDn8o3KTDLPq_oYkivci-dd' },
+      { label: '클립 01 ↗', url: 'https://drive.google.com/file/d/1BS96LKmFndSCRTYTBMhHJSshDui7uNDD/view?usp=drivesdk' },
+      { label: '클립 02 ↗', url: 'https://drive.google.com/file/d/121AoRl2Rm7xQTHgPw-j6Ki_ZaZ8vDUTH/view?usp=drivesdk' },
+      { label: '클립 03 ↗', url: 'https://drive.google.com/file/d/1V6rUuyzbBBSTfVsc4OJLw_HbXsOJ2xry/view?usp=drivesdk' }
+    ]
+  },
+  {
+    id: 'universal-exhibition',
+    gate: 'GATE 05 · UNIVERSAL DESIGN',
+    category: 'universal',
+    thumb: 'UNIVERSAL',
+    title: '유니버설 디자인 체험 전시 & 제품',
+    sub: '불편을 직접 경험하고 개선을 만나다',
+    badge: 'badge-blush',
+    tags: ['Exhibition', '3D Simulation', 'Hydraulic Window'],
+    metrics: '공간 동선 · 3D 시뮬레이션 검증',
+    problem: '비장애인 관람객에게 유니버설 디자인의 필요성을 단순 패널로만 전달하면 공감이 얕아지는 한계가 있었습니다.',
+    solution: '시각·청각·손 사용 제약을 체험한 뒤 보조 도구를 만나는 전시 동선과 3D 공간 시뮬레이션, 버튼식 유압 창문 개폐장치를 설계했습니다.',
+    outcome: '디자인이 단순한 심미성을 넘어 모두가 동등하게 삶을 누리게 돕는 사회적 도구임을 공간·제품 경험으로 전달했습니다.',
+    links: [{ label: '활동 기록 원문 보기 ↗', url: 'https://drive.google.com/open?id=1ZF_UnZz93lNwW31n7XJTBAcc8sUQ_5S81GoYQnlekXk' }]
+  },
+  {
+    id: 'cultural-goods',
+    gate: 'GATE 06 · VISUAL & EDITORIAL',
+    category: 'universal',
+    thumb: 'BROCHURE',
+    title: '문화재 브로슈어 & 일러스트 굿즈',
+    sub: '오구라 컬렉션 · 유럽 컬러링북 · 코믹월드 부스',
+    badge: 'badge-mist',
+    tags: ['Editorial', 'Character', 'Booth Curation'],
+    metrics: '다국어 브로슈어 · 부스 큐레이션',
+    problem: '해외 미환수 문화재 이슈나 여행 기억, 굿즈 부스처럼 각기 다른 타깃에게 메시지를 직관적으로 각인시킬 시각 매체가 필요했습니다.',
+    solution: '유물 이동 지도와 이중 언어를 도식화한 브로슈어, 사진 변환 컬러링북, 타깃 유대감을 반영한 캐릭터 키링 부스를 기획·제작했습니다.',
+    outcome: '매체 특성에 맞는 시각 정보 구조화와 현장 실행·협업 역량을 프로젝트 전반에 걸쳐 증명했습니다.'
+  }
+];
+
+const filterBtns = document.querySelectorAll('.filter-btn');
+
+function renderWorks(cat) {
+  let html = '';
+  for (const p of projects) {
+    if (cat !== 'all' && p.category !== cat) continue;
+    let tagsHtml = '';
+    for (const t of p.tags) {
+      tagsHtml += `<span class="chip">${t}</span>`;
+    }
+    html += `
+      <article class="work-ticket" data-id="${p.id}">
+        <div>
+          <div class="card-top">
+            <span class="badge ${p.badge}">${p.gate}</span>
+            <span class="card-year">BOARDING ↗</span>
+          </div>
+          <div class="work-content-row">
+            <div class="work-text">
+              <h3>${p.title}</h3>
+              <p class="work-sub">${p.sub}</p>
+              <p class="work-prob">${p.problem}</p>
+            </div>
+            <div class="work-thumb">${p.thumb}</div>
+          </div>
+        </div>
+        <div class="work-foot">
+          <div class="chip-row">${tagsHtml}</div>
+          <span class="work-metric">${p.metrics}</span>
+        </div>
+      </article>
+    `;
+  }
+
+  document.querySelector('#ticketGrid').innerHTML = html;
+  document.querySelectorAll('.work-ticket').forEach((card) => {
+    card.addEventListener('click', () => openModal(card.dataset.id));
+  });
+}
+
+filterBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderWorks(btn.dataset.filter);
+  });
+});
+
+document.querySelectorAll('.preview-card-link').forEach((link) => {
+  link.addEventListener('click', () => {
+    const cat = link.dataset.jumpCat;
+    filterBtns.forEach((b) => b.classList.toggle('active', b.dataset.filter === cat));
+    renderWorks(cat);
+    setStep(2);
+  });
+});
+
+renderWorks('all');
+
+// 3. 설계 노트 탭 & 작업 방식 스텝 전환
+const fieldTabs = [
+  {
+    qBadge: 'badge-aqua',
+    qTitle: '“왜 여행지를 고르는 데만 15분 이상이 걸릴까?”',
+    qDesc: '기존 여행 앱의 과도한 리뷰와 텍스트 리스트 대신, 지역명을 가린 순수 풍경 사진의 색감과 분위기만으로 취향을 분석해 감성 보딩패스를 발권하는 역발상 플로우를 설계했습니다.',
+    aBadge: 'badge-lime',
+    aTitle: 'GitHub Pages 배포 & 30여 명 사용성 테스트',
+    aDesc: '시안에 멈추지 않고 직접 인터랙티브 웹을 배포해 2030 타깃 30여 명의 발권 완료율 90%, 탐색 시간 1~2분 단축, 비수도권 숨은 명소 인지율 75%를 확인했습니다.'
+  },
+  {
+    qBadge: 'badge-lime',
+    qTitle: '“정적인 친환경 로고를 행동의 동기로 바꿀 수 있을까?”',
+    qDesc: '유저가 미완성 로고에서 느끼는 시각적 결핍을 완성 욕구로 전환하기 위해, AI가 측정한 탄소 저감량에 맞춰 주황색 유저 노드가 뫼비우스 띠를 따라 채워지도록 설계했습니다.',
+    aBadge: 'badge-aqua',
+    aTitle: '11개 노드 · 0.3초 도미노 순차 드로잉',
+    aDesc: '데이터 수치 변화가 즉각적인 조형 완성으로 이어지는 플렉서블 아이덴티티를 구축해 기술과 인간을 잇는 “다정한 공학”의 방향성을 구체화했습니다.'
+  },
+  {
+    qBadge: 'badge-blush',
+    qTitle: '“일상 사물의 불편함과 제작 과정을 어떻게 기록할까?”',
+    qDesc: '투명 자판기 + QR 정량 배출 리디자인으로 하드웨어와 웹을 연결했고, @whynot_ezi 매거진형 3열 피드로 노먼 도어 등 일상 UX 분석과 피지컬 제작 과정을 아카이빙했습니다.',
+    aBadge: 'badge-aqua',
+    aTitle: '6개 작업 영상 클립 & Drive 아카이브 연동',
+    aDesc: '자판기 위치·잔량 확인 웹 화면 기획과 함께, 실제 제작 과정을 담은 6편의 릴스 소스 영상을 Google Drive 폴더에 정리해 디자이너-메이커 역량을 증명했습니다.'
+  },
+  {
+    qBadge: 'badge-mist',
+    qTitle: '“경험의 장벽을 낮추는 공간·제품·에디토리얼의 역할은?”',
+    qDesc: '손을 쓰지 못하는 상황을 체험한 뒤 보조 도구를 만나는 유니버설 전시 동선, 버튼식 유압 창문 개폐장치, 오구라 컬렉션 환수 이슈 다국어 브로슈어를 기획했습니다.',
+    aBadge: 'badge-blush',
+    aTitle: '3D 공간 시뮬레이션 & 코믹월드 부스 현장 검증',
+    aDesc: '3D 시뮬레이션으로 동선을 검증하고, 유럽 컬러링북과 캐릭터 키링 부스 시장조사·운영까지 완주하며 온라인과 오프라인을 넘나드는 실행력을 쌓았습니다.'
+  }
+];
+
+const tabBtns = document.querySelectorAll('.tab-btn');
+tabBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    tabBtns.forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const data = fieldTabs[btn.dataset.tab];
+    document.querySelector('#fieldTabPanel').innerHTML = `
+      <div class="tab-grid">
+        <div class="tab-col">
+          <span class="mini-badge ${data.qBadge}">CORE QUESTION</span>
+          <h4>${data.qTitle}</h4>
+          <p>${data.qDesc}</p>
+        </div>
+        <div class="tab-col">
+          <span class="mini-badge ${data.aBadge}">ENGINEERING &amp; VALIDATION</span>
+          <h4>${data.aTitle}</h4>
+          <p>${data.aDesc}</p>
+        </div>
+      </div>
+    `;
+  });
+});
+
+const stepDetails = [
+  '<strong class="accent-text">[STEP 01]</strong> "왜 여행지를 고르는데 15분이나 걸릴까?"라는 질문에서 Pic-Tour가 출발했고, "손을 쓰지 못하는 상황"에서 유니버설 디자인이 시작되었습니다.',
+  '<strong class="accent-text">[STEP 02]</strong> Figma 프로토타이핑과 AI 도구를 결합해, re:vive의 탄소 저감량 연동 로고처럼 데이터와 감성이 맞물리는 인터페이스를 설계합니다.',
+  '<strong class="accent-text">[STEP 03]</strong> 디자인 시안에 멈추지 않고 GitHub Pages 등에 직접 반응형 웹을 배포해 누구나 바로 눌러볼 수 있는 살아있는 결과물을 만듭니다.',
+  '<strong class="accent-text">[STEP 04]</strong> 30여 명 대상 사용성 테스트로 탐색 시간 단축(1~2분)과 발권 완료율(90%) 같은 구체적인 지표를 확보해 설계의 타당성을 검증합니다.'
+];
+
+const stepCards = document.querySelectorAll('.step-card');
+stepCards.forEach((card) => {
+  card.addEventListener('click', () => {
+    stepCards.forEach((c) => c.classList.remove('active'));
+    card.classList.add('active');
+    document.querySelector('#stepDetailBox').innerHTML = stepDetails[card.dataset.step];
+  });
+});
+
+// 4. 케이스 스터디 모달 & 문의 토스트
+const modal = document.querySelector('#caseModal');
+const closeModal = () => modal.classList.remove('open');
+
+function openModal(id) {
+  let item = null;
+  for (const p of projects) {
+    if (p.id === id) item = p;
+  }
+  if (!item) return;
+
+  modal.querySelector('#modalGate').textContent = item.gate;
+  modal.querySelector('#modalTitle').textContent = item.title;
+  modal.querySelector('#modalMetrics').textContent = item.metrics;
+
+  let linksHtml = '';
+  if (item.links) {
+    let chips = '';
+    for (const l of item.links) {
+      chips += `<a href="${l.url}" target="_blank" class="modal-link-chip">${l.label}</a>`;
+    }
+    linksHtml = `
+      <div class="modal-section">
+        <strong>ATTACHED LINKS · 관련 자료 및 영상 아카이브</strong>
+        <div class="modal-links">${chips}</div>
+      </div>
+    `;
+  }
+
+  modal.querySelector('#modalBody').innerHTML = `
+    <div class="modal-section"><strong>01 · PROBLEM</strong><p>${item.problem}</p></div>
+    <div class="modal-section"><strong>02 · DESIGN &amp; ENGINEERING</strong><p>${item.solution}</p></div>
+    <div class="modal-section"><strong>03 · OUTCOME</strong><p>${item.outcome}</p></div>
+    ${linksHtml}
+  `;
+  modal.classList.add('open');
+}
+
+document.querySelector('#closeModalBtn').addEventListener('click', closeModal);
+document.querySelector('#modalDoneBtn').addEventListener('click', closeModal);
+document.querySelectorAll('.spotlight-modal-btn').forEach((btn) => {
+  btn.addEventListener('click', () => openModal(btn.dataset.openId));
+});
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+document.querySelector('#copyEmailBtn').addEventListener('click', () => {
+  const toast = document.querySelector('#toastMsg');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+});
+
+// 5. 라이브러리 (Typed.js & Swiper.js) + 스크롤 애니메이션
+if (typeof Typed !== 'undefined') {
+  document.querySelector('#typedQuote').textContent = '';
+  new Typed('#typedQuote', {
+    strings: [
+      '기술과 사람을 다정하게 잇는 여정으로 초대합니다',
+      '일상의 불편을 웹과 프로토타입으로 푸는 다정한 공학'
+    ],
+    typeSpeed: 55,
+    backSpeed: 30,
+    backDelay: 2200,
+    loop: true
+  });
+}
+
+if (typeof Swiper !== 'undefined') {
+  new Swiper('.spotlight-swiper', {
+    loop: true,
+    autoplay: { delay: 4500 },
+    pagination: { el: '.swiper-pagination', clickable: true },
+    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }
+  });
+}
+
+const topBtn = document.querySelector('#top-btn');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  document.querySelector('.site-header').classList.toggle('scrolled', y > 40);
+  topBtn.classList.toggle('show', y > 500);
+
+  const checkY = y + 240;
+  if (checkY >= document.querySelector('#contact-section').offsetTop) setStep(4);
+  else if (checkY >= document.querySelector('#about-section').offsetTop) setStep(3);
+  else if (checkY >= document.querySelector('#works-section').offsetTop) setStep(2);
+  else if (checkY >= document.querySelector('#spotlight-section').offsetTop) setStep(1);
+  else setStep(0);
+});
+
+topBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+  </script>
+</body>
+</html>
