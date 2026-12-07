@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EUNJI KIM — Design Boarding Pass Portfolio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="ticket-locked">
+
+  <header class="site-header">
+    <div class="header-left">
+      <a href="#portal-track" id="topReplayBtn" class="brand-btn">
+        <span class="brand-dot"></span>
+        <span class="brand-title">EUNJI KIM · SDE</span>
+      </a>
+      <span class="flight-badge"><span class="live-dot"></span>BOARDING · 2026</span>
+    </div>
+
+    <button id="menuBtn" type="button" class="hamburger-btn">☰</button>
+
+    <nav id="mobileMenu" class="header-nav">
+      <div id="flightStepper" class="flight-stepper">
+        <a href="#portal-track" data-step-nav="0" class="stepper-node active">
+          <span class="node-dot"></span>
+          <span class="node-label-mobile">01 · Ticket</span>
+          <span class="node-tooltip">01 · Ticket</span>
+        </a>
+        <span class="stepper-line"></span>
+        <a href="#spotlight-section" data-step-nav="1" class="stepper-node">
+          <span class="node-dot"></span>
+          <span class="node-label-mobile">02 · Spotlight</span>
+          <span class="node-tooltip">02 · Spotlight</span>
+        </a>
+        <span class="stepper-line"></span>
+        <a href="#works-section" data-step-nav="2" class="stepper-node">
+          <span class="node-dot"></span>
+          <span class="node-label-mobile">03 · Archive</span>
+          <span class="node-tooltip">03 · Archive</span>
+        </a>
+        <span class="stepper-line"></span>
+        <a href="#about-section" data-step-nav="3" class="stepper-node">
+          <span class="node-dot"></span>
+          <span class="node-label-mobile">04 · About &amp; Skills</span>
+          <span class="node-tooltip">04 · About &amp; Skills</span>
+        </a>
+        <span class="stepper-line"></span>
+        <a href="#contact-section" data-step-nav="4" class="stepper-node">
+          <span class="node-dot"></span>
+          <span class="node-label-mobile">05 · Contact</span>
+          <span class="node-tooltip">05 · Contact</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <section id="portal-track" class="portal-track">
+    <div class="portal-sticky">
+
+      <div id="behindStage" class="behind-stage">
+        <div class="behind-header">
+          <p class="eyebrow">SIGNATURE ACTIVITIES · 대표 활동</p>
+          <h2 class="section-heading"><span class="title-highlight">다정한 공학</span>으로 설계한 디자인 여정</h2>
+        </div>
+
+        <div class="preview-grid">
+          <a href="#works-section" class="preview-card preview-card-link" data-jump-cat="ux" data-jump-project="pic-tour">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-aqua">GATE 01 · UX SERVICE</span>
+                <span class="card-year">2026</span>
+              </div>
+              <h3>Pic-Tour (픽투어)</h3>
+              <p>검색 피로도를 줄이고 사진 직관만으로 여행지를 매칭해 보딩패스를 발권하는 웹 플랫폼</p>
+            </div>
+            <div class="card-foot">
+              <strong class="accent-text">발권 완료율 90%</strong>
+              <span>아카이브에서 보기 →</span>
+            </div>
+          </a>
+
+          <a href="#works-section" class="preview-card preview-card-link" data-jump-cat="ai" data-jump-project="revive">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-lime">GATE 02 · AI BRAND</span>
+                <span class="card-year">2026</span>
+              </div>
+              <h3>re:vive</h3>
+              <p>AI 탄소 저감량 데이터에 따라 11개 노드가 뫼비우스 띠로 채워지는 플렉서블 로고·업사이클링 브랜드</p>
+            </div>
+            <div class="card-foot">
+              <strong class="accent-text">다정한 공학</strong>
+              <span>아카이브에서 보기 →</span>
+            </div>
+          </a>
+
+          <a href="#works-section" class="preview-card preview-card-link" data-jump-cat="universal" data-jump-project="universal-exhibition">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-blush">GATE 03 · UNIVERSAL</span>
+                <span class="card-year">ARCHIVE</span>
+              </div>
+              <h3>Universal &amp; Graphic</h3>
+              <p>유니버설 디자인 전시 기획, 자판기·일상 사물 리디자인, 브로슈어와 굿즈까지 확장된 조형 경험</p>
+            </div>
+            <div class="card-foot">
+              <strong class="accent-text">EXHIBITION · PRINT</strong>
+              <span>아카이브에서 보기 →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div id="ticketPortal" class="ticket-portal-layer">
+        <div id="ticketShell" class="ticket-shell">
+
+          <div id="ticketLeft" class="ticket-left">
+            <div class="ticket-left-inner">
+              <div class="ticket-serial-col">
+                <span class="rotated-serial">NO. 2026</span>
+                <span class="serial-star">✦</span>
+                <span class="rotated-serial">ADMIT</span>
+              </div>
+
+              <div class="ticket-main-body">
+                <div class="ticket-title-block">
+                  <p class="ticket-kicker">WELCOME TO THE DESIGN PREMIERE</p>
+                  <h1 class="ticket-h1">Eunji Kim <span class="slash">/</span> Service Design</h1>
+                  <p class="ticket-quote">“<span id="typedQuote">기술과 사람을 다정하게 잇는 여정으로 초대합니다</span>”</p>
+                </div>
+
+                <div class="ticket-route">
+                  <div>
+                    <span class="route-label">FROM</span>
+                    <strong class="route-code">PROBLEM</strong>
+                  </div>
+                  <div class="route-line-wrap">
+                    <span class="route-dot-start"></span>
+                    <span class="route-dashed">
+                      <span class="route-plane">✈</span>
+                    </span>
+                    <span class="route-dot-end"></span>
+                  </div>
+                  <div class="route-end">
+                    <span class="route-label">TO</span>
+                    <strong class="route-code accent-text">SOLUTION</strong>
+                  </div>
+                </div>
+
+                <div class="ticket-meta-grid">
+                  <div class="meta-item">
+                    <span class="meta-icon">📅</span>
+                    <span class="meta-key">DATE:</span>
+                    <strong class="meta-val">2026 · PORTFOLIO</strong>
+                  </div>
+                  <div class="meta-item">
+                    <span class="meta-icon">🎓</span>
+                    <span class="meta-key">MAJOR:</span>
+                    <strong class="meta-val">서비스디자인공학</strong>
+                  </div>
+                  <div class="meta-item meta-wide">
+                    <span class="meta-icon">✒️</span>
+                    <span class="meta-key">TOOLS:</span>
+                    <em class="meta-val-serif">Figma, AI Prototyping &amp; Interactive Web</em>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="ticketRight" class="ticket-right">
+            <div id="tearLineBorder" class="ticket-right-inner">
+              <div class="stub-meta">
+                <div class="stub-row">
+                  <span>GATE</span>
+                  <strong>01 — ARCHIVE</strong>
+                </div>
+                <div class="stub-row">
+                  <span>BOARDING</span>
+                  <strong class="accent-text">NOW OPEN</strong>
+                </div>
+              </div>
+
+              <div class="stub-barcode">
+                <div class="barcode-bars">
+                  <span class="bar-w3"></span>
+                  <span class="bar-w1"></span>
+                  <span class="bar-w2"></span>
+                  <span class="bar-w1"></span>
+                  <span class="bar-w4 accent-bar"></span>
+                  <span class="bar-w1"></span>
+                  <span class="bar-w2"></span>
+                  <span class="bar-w3"></span>
+                  <span class="bar-w1"></span>
+                  <span class="bar-w2 accent-bar"></span>
+                  <span class="bar-w1"></span>
+                  <span class="bar-w3"></span>
+                  <span class="bar-w1"></span>
+                  <span class="bar-w2"></span>
+                </div>
+                <span class="barcode-code">2026 · SDE · 01</span>
+              </div>
+
+              <div class="stub-cta">
+                <p class="stub-note">See you inside the journey!</p>
+                <button id="boardNowBtn" type="button" class="checkin-btn">
+                  <span>CHECK-IN · 입장하기</span>
+                  <span class="float-arrow">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <p id="scrollPrompt" class="scroll-prompt">✈ 티켓을 클릭하거나 <strong>CHECK-IN · 입장하기</strong>를 눌러보세요</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>SERVICE DESIGN ENGINEERING</span>
+      <span class="marquee-star">✦</span>
+      <span>UX RESEARCH &amp; PROOF</span>
+      <span class="marquee-star">✦</span>
+      <span>AI PROTOTYPING · VIBE CODING</span>
+      <span class="marquee-star">✦</span>
+      <span>UNIVERSAL &amp; EDITORIAL DESIGN</span>
+      <span class="marquee-star">✦</span>
+      <span>DESIGN TO LIVE CODE</span>
+      <span class="marquee-star">✦</span>
+      <span>SERVICE DESIGN ENGINEERING</span>
+      <span class="marquee-star">✦</span>
+      <span>UX RESEARCH &amp; PROOF</span>
+      <span class="marquee-star">✦</span>
+      <span>AI PROTOTYPING · VIBE CODING</span>
+      <span class="marquee-star">✦</span>
+      <span>UNIVERSAL &amp; EDITORIAL DESIGN</span>
+      <span class="marquee-star">✦</span>
+      <span>DESIGN TO LIVE CODE</span>
+      <span class="marquee-star">✦</span>
+    </div>
+  </div>
+
+  <section id="spotlight-section" class="container reveal section-block">
+    <div class="section-header-row">
+      <div>
+        <p class="eyebrow">FEATURED CASE STUDIES · SWIPER</p>
+        <h2 class="section-heading">핵심 <span class="title-highlight">대표 프로젝트</span> 스포트라이트</h2>
+      </div>
+      <span class="process-hint">SLIDE TO EXPLORE · 04</span>
+    </div>
+
+    <div class="swiper spotlight-swiper">
+      <div class="swiper-wrapper">
+
+        <div class="swiper-slide">
+          <div class="spotlight-bento">
+            <div class="spotlight-main">
+              <div class="card-top">
+                <span class="badge badge-aqua">SPOTLIGHT 01 · UX / WEB PLATFORM</span>
+                <span class="card-year">2026 · LIVE WEB</span>
+              </div>
+              <h3 class="spotlight-title">Pic-Tour (픽투어) — 사진 직관 기반 감성 보딩패스 웹</h3>
+              <p class="spotlight-lead">
+                포털 사이트에서 여행지를 검색하는 데 평균 15분 이상 걸리는 텍스트 정보 과잉 문제를 해결하기 위해, 지역명을 가리고 순수 풍경 사진의 색감과 분위기만으로 취향을 매칭해 보딩패스를 발권하는 웹 플랫폼을 직접 구현·배포했습니다.
+              </p>
+              <div class="spotlight-actions">
+                <button type="button" class="btn-dark spotlight-modal-btn" data-open-id="pic-tour">케이스 스터디 전체 보기 ↗</button>
+                <a href="https://drive.google.com/open?id=1WEnd8wsXwd1eBrpLZYrLSX22C0IH2C4wrt9c6hDnvvo" target="_blank" class="btn-link-chip">기획서 원문 보기 ↗</a>
+              </div>
+            </div>
+            <div class="spotlight-proof">
+              <div class="proof-box proof-aqua">
+                <span class="proof-label">COMPLETION RATE</span>
+                <strong class="proof-val">90%</strong>
+                <p>2030 타깃 30여 명 테스트 발권 완료율</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">SEARCH TIME</span>
+                <strong class="proof-val">1~2분</strong>
+                <p>기존 15분 이상 탐색 시간을 직관 매칭으로 단축</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">DISCOVERY</span>
+                <strong class="proof-val">75%</strong>
+                <p>비수도권 숨은 명소를 새롭게 인지한 비율</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="spotlight-bento">
+            <div class="spotlight-main">
+              <div class="card-top">
+                <span class="badge badge-lime">SPOTLIGHT 02 · AI / FLEXIBLE BRAND</span>
+                <span class="card-year">2026 · IDENTITY</span>
+              </div>
+              <h3 class="spotlight-title">re:vive (리바이브) — 탄소 저감량 연동 가변형 로고 시스템</h3>
+              <p class="spotlight-lead">
+                정적인 친환경 로고만으로는 지속적인 리사이클링 동기를 만들기 어렵다는 문제의식에서 출발해, AI가 측정한 탄소 저감량에 따라 11개 노드가 뫼비우스 띠 궤도를 따라 실시간으로 채워지는 플렉서블 브랜드 아이덴티티를 설계했습니다.
+              </p>
+              <div class="spotlight-actions">
+                <button type="button" class="btn-dark spotlight-modal-btn" data-open-id="revive">케이스 스터디 전체 보기 ↗</button>
+                <a href="https://drive.google.com/open?id=1KpwjNkI6W4Mv0nF8i8lMgMqXAuCM-Hy4zCddPk9ct90" target="_blank" class="btn-link-chip">브랜드 자료 보기 ↗</a>
+              </div>
+            </div>
+            <div class="spotlight-proof">
+              <div class="proof-box proof-lime">
+                <span class="proof-label">FLEXIBLE NODES</span>
+                <strong class="proof-val">11 Nodes</strong>
+                <p>유저 탄소 저감량 데이터에 반응하는 가변 궤도</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">MOTION TIMING</span>
+                <strong class="proof-val">0.3s</strong>
+                <p>미완성 결핍을 완성 욕구로 바꾸는 순차 드로잉</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">CORE VALUE</span>
+                <strong class="proof-val">다정한 공학</strong>
+                <p>기술 데이터와 인간 감성을 잇는 업사이클링 경험</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="spotlight-bento">
+            <div class="spotlight-main">
+              <div class="card-top">
+                <span class="badge badge-aqua">SPOTLIGHT 03 · HARDWARE + WEB UX</span>
+                <span class="card-year">REDESIGN</span>
+              </div>
+              <h3 class="spotlight-title">자판기 리디자인 — 투명 기기 · QR 정량 배출 · 실시간 웹 연동</h3>
+              <p class="spotlight-lead">
+                기존 위생용품 자판기의 내부 잔량 파악 불가와 리필 비효율 문제를 해결하기 위해, 투명 케이스와 학생증 QR 정량 배출·분리형 기부함 하드웨어를 설계하고 포털 ID 연동 잔량·예약·기부 확인 웹 화면을 함께 구축했습니다.
+              </p>
+              <div class="spotlight-actions">
+                <button type="button" class="btn-dark spotlight-modal-btn" data-open-id="vending-redesign">케이스 스터디 전체 보기 ↗</button>
+                <a href="https://docs.google.com/document/d/1Wbi1xx6BDaQJ3VQb2mO9htoc1G7J7CZKwGts9yrK0Q8/edit" target="_blank" class="btn-link-chip">기획 문서 보기 ↗</a>
+              </div>
+            </div>
+            <div class="spotlight-proof">
+              <div class="proof-box proof-aqua">
+                <span class="proof-label">HARDWARE</span>
+                <strong class="proof-val">투명 + QR</strong>
+                <p>직관적 잔량 확인과 학생증 정량·기부 분리 배출</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">WEB PORTAL</span>
+                <strong class="proof-val">실시간 연동</strong>
+                <p>위치별 잔량 체크 및 개인별 사용·기부 수량 관리</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">APPROACH</span>
+                <strong class="proof-val">O2O 통합</strong>
+                <p>물리적 사물과 웹 인터페이스의 논리적 일치</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="spotlight-bento">
+            <div class="spotlight-main">
+              <div class="card-top">
+                <span class="badge badge-blush">SPOTLIGHT 04 · OBJECT UX &amp; REELS</span>
+                <span class="card-year">BUILD LOG</span>
+              </div>
+              <h3 class="spotlight-title">Why not easy? — 일상 사물 UX 분석 &amp; 제작 릴스 아카이브</h3>
+              <p class="spotlight-lead">
+                어포던스가 무너진 일상 사물의 불편함과 서비스디자인공학의 피지컬 제작 과정을 쉽고 감각적으로 전달하기 위해, @whynot_ezi 매거진형 3열 피드 전략을 기획하고 일상 UX 분석과 피지컬 제작 과정을 매거진형으로 기록했습니다.
+              </p>
+              <div class="spotlight-actions">
+                <button type="button" class="btn-dark spotlight-modal-btn" data-open-id="whynot-instagram">케이스 스터디 전체 보기 ↗</button>
+              </div>
+            </div>
+            <div class="spotlight-proof">
+              <div class="proof-box proof-blush">
+                <span class="proof-label">CONTENT FORMAT</span>
+                <strong class="proof-val">릴스 · 피드</strong>
+                <p>어포던스 분석 및 제작 과정 숏폼 기록</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">FEED RULE</span>
+                <strong class="proof-val">3열 매거진</strong>
+                <p>일상 UX 분석과 과제 빌드로그의 시각 통일</p>
+              </div>
+              <div class="proof-box">
+                <span class="proof-label">IDENTITY</span>
+                <strong class="proof-val">Maker</strong>
+                <p>기획에서 실물 구현까지 이어지는 메이커 기록</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="swiper-controls-bar">
+        <div class="swiper-pagination"></div>
+        <div class="swiper-nav-btns">
+          <button type="button" class="swiper-button-prev arrow-btn">←</button>
+          <button type="button" class="swiper-button-next arrow-btn arrow-btn-primary">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="works-section" class="container reveal section-block works-section">
+    <div class="section-header-row">
+      <div>
+        <p class="eyebrow">IN-DEPTH ARCHIVE · ALL PROJECTS</p>
+        <h2 class="section-heading">프로젝트 <span class="title-highlight">전체 아카이브</span></h2>
+      </div>
+
+      <div id="filterGroup" class="filter-group">
+        <button type="button" data-filter="all" class="filter-btn active">ALL (6)</button>
+        <button type="button" data-filter="ux" class="filter-btn">UX / SERVICE</button>
+        <button type="button" data-filter="redesign" class="filter-btn">REDESIGN</button>
+        <button type="button" data-filter="ai" class="filter-btn">AI / BRAND</button>
+        <button type="button" data-filter="universal" class="filter-btn">UNIVERSAL / GRAPHIC</button>
+      </div>
+    </div>
+
+    <div id="ticketGrid" class="ticket-grid"></div>
+  </main>
+
+  <section id="field-notes-section" class="container reveal section-block">
+    <div class="panel-box">
+      <div class="process-head">
+        <div>
+          <p class="eyebrow">FIELD NOTES · DESIGN DECISIONS</p>
+          <h2 class="section-heading">영역별 <span class="title-highlight">설계 노트 &amp; 빌드로그</span></h2>
+        </div>
+        <div class="tab-btn-group">
+          <button type="button" class="tab-btn active" data-tab="0">UX · Pic-Tour</button>
+          <button type="button" class="tab-btn" data-tab="1">AI · re:vive</button>
+          <button type="button" class="tab-btn" data-tab="2">리디자인 · 빌드로그</button>
+          <button type="button" class="tab-btn" data-tab="3">유니버설 · 에디토리얼</button>
+        </div>
+      </div>
+
+      <div id="fieldTabPanel" class="field-tab-panel">
+        <div class="tab-grid">
+          <div class="tab-col">
+            <span class="mini-badge badge-aqua">CORE QUESTION</span>
+            <h4>“왜 여행지를 고르는 데만 15분 이상이 걸릴까?”</h4>
+            <p>기존 여행 앱의 과도한 리뷰와 텍스트 리스트 대신, 지역명을 가린 순수 풍경 사진의 색감과 분위기만으로 취향을 분석해 감성 보딩패스를 발권하는 역발상 플로우를 설계했습니다.</p>
+          </div>
+          <div class="tab-col">
+            <span class="mini-badge badge-lime">ENGINEERING &amp; VALIDATION</span>
+            <h4>GitHub Pages 배포 &amp; 30여 명 사용성 테스트</h4>
+            <p>시안에 멈추지 않고 직접 인터랙티브 웹을 배포해 2030 타깃 30여 명의 발권 완료율 90%, 탐색 시간 1~2분 단축, 비수도권 숨은 명소 인지율 75%를 확인했습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about-section" class="container reveal section-block">
+    <div class="bento-about-grid">
+      <div class="panel-box bento-main">
+        <div>
+          <p class="eyebrow">PASSENGER PROFILE · ABOUT ME</p>
+          <h2 class="section-heading">“기술이 사람에게 닿는 <span class="title-highlight">가장 다정한 방식</span>을 설계합니다”</h2>
+          <p class="about-desc">
+            성신여자대학교 서비스디자인공학과에서 사용자 경험(UX)과 공학적 구현력을 함께 배우고 있습니다. 단순히 예쁜 화면을 그리는 데 그치지 않고, <strong>일상의 작은 불편을 포착해 직접 프로토타입과 웹 서비스로 구현하고 실제 사용자 데이터로 검증</strong>하는 전 과정을 즐깁니다.
+          </p>
+        </div>
+
+        <div class="about-footer">
+          <div class="tag-row">
+            <span class="pill-tag badge-aqua">#다정한_공학</span>
+            <span class="pill-tag badge-lime">#바이브코딩_직접구현</span>
+            <span class="pill-tag badge-blush">#데이터_기반_검증</span>
+          </div>
+          <div class="location-note">
+            <span>SERVICE DESIGN ENGINEERING</span>
+            <strong class="accent-text">OPEN TO COLLAB</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-kpi-col">
+        <div class="kpi-card kpi-aqua">
+          <span class="kpi-label">USABILITY PROOF · Pic-Tour</span>
+          <strong class="kpi-num">90%<span class="kpi-unit">+</span></strong>
+          <p class="kpi-desc">30여 명 테스트 발권 완료율 &amp; 탐색 시간 15분 → 1~2분 단축</p>
+        </div>
+        <div class="kpi-card kpi-lime">
+          <span class="kpi-label">DESIGN TO CODE · BUILD</span>
+          <strong class="kpi-num">6<span class="kpi-unit">건+</span></strong>
+          <p class="kpi-desc">UX·AI·유니버설 실물 리디자인 및 웹 직접 구현 아카이브</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills-section" class="container reveal section-block">
+    <div class="two-col-grid">
+      <div class="panel-box">
+        <p class="eyebrow">TOOLKIT &amp; AI WORKFLOW</p>
+        <h3 class="panel-title">사용 툴 &amp; 역량 스택</h3>
+
+        <div class="stack-list">
+          <div class="stack-item">
+            <div class="stack-top">
+              <strong>UI/UX &amp; VISUAL DESIGN</strong>
+              <span class="mini-badge badge-aqua">CORE</span>
+            </div>
+            <p>와이어프레임부터 인터랙티브 프로토타입, 브랜드·에디토리얼 그래픽까지 일관된 디자인 시스템을 구축합니다.</p>
+            <div class="chip-row">
+              <span class="chip">Figma</span>
+              <span class="chip">Adobe CC</span>
+              <span class="chip">Canva</span>
+            </div>
+          </div>
+
+          <div class="stack-item">
+            <div class="stack-top">
+              <strong>AI PROTOTYPING &amp; WEB BUILD</strong>
+              <span class="mini-badge badge-lime">VIBE CODING</span>
+            </div>
+            <p>AI를 설계 파트너로 활용해 아이디어를 빠르게 코드로 구현하고 실제 브라우저에 배포·테스트합니다.</p>
+            <div class="chip-row">
+              <span class="chip">Google AI Studio</span>
+              <span class="chip">HTML · CSS · JS</span>
+              <span class="chip">GitHub Pages</span>
+              <span class="chip">3D Simulation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <p class="eyebrow">FLIGHT LOG · TIMELINE</p>
+        <h3 class="panel-title">학력 · 수상 · 주요 이력</h3>
+
+        <div class="timeline-list">
+          <div class="timeline-row">
+            <span class="time-badge badge-aqua">2026 —</span>
+            <div>
+              <h4>성신여자대학교 서비스디자인공학과</h4>
+              <p>IT융합대학 소속 · UI/UX 기획, 인간공학, 피지컬 프로토타이핑 및 공학 설계 전공</p>
+            </div>
+          </div>
+
+          <div class="timeline-row">
+            <span class="time-badge badge-lime">2026.11</span>
+            <div>
+              <h4>한국관광콘텐츠랩 활용 우수사례 어워즈 출품</h4>
+              <p>플랫폼·서비스 부문 'Pic-Tour' 기획·개발·배포 및 30여 명 사용성 테스트(완료율 90%) 수행</p>
+            </div>
+          </div>
+
+          <div class="timeline-row">
+            <span class="time-badge badge-blush">2026</span>
+            <div>
+              <h4>Uxcel Design Thinking &amp; Vibe Coding 수료</h4>
+              <p>인터랙티브 UI/UX 커리큘럼 및 Design Thinking·Vibe Coding 기반 AI 프로토타이핑 역량 수료</p>
+            </div>
+          </div>
+
+          <div class="timeline-row timeline-last">
+            <span class="time-badge badge-mist">ARCHIVE</span>
+            <div>
+              <h4>유니버설 전시 · 코믹월드 부스 · 브로슈어 제작</h4>
+              <p>공간 시뮬레이션, 캐릭터 굿즈 시장조사 및 판매 부스 운영, 문화재 환수 다국어 브로슈어 디자인</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey-section" class="container reveal section-block">
+    <div class="panel-box">
+      <div class="process-head">
+        <div>
+          <p class="eyebrow">IN-FLIGHT ROUTE</p>
+          <h2 class="section-heading">은지's 서비스디자인공학 작업 방식</h2>
+        </div>
+        <span class="process-hint">CLICK STEP TO INSPECT</span>
+      </div>
+
+      <div class="step-grid">
+        <button type="button" data-step="0" class="step-card active">
+          <span class="step-num">01 · DISCOVER</span>
+          <strong>일상의 불편 포착</strong>
+          <p>검색 피로도, 물리적 제약 등 사용자의 진짜 병목을 정의합니다.</p>
+        </button>
+        <button type="button" data-step="1" class="step-card">
+          <span class="step-num">02 · PROTOTYPE</span>
+          <strong>Figma &amp; AI 설계</strong>
+          <p>직관적인 플로우와 데이터 기반의 가변 시각 언어를 만듭니다.</p>
+        </button>
+        <button type="button" data-step="2" class="step-card">
+          <span class="step-num">03 · BUILD</span>
+          <strong>실제 웹 구현·배포</strong>
+          <p>시안에 머물지 않고 직접 코드로 구현해 살아있는 서비스를 배포합니다.</p>
+        </button>
+        <button type="button" data-step="3" class="step-card">
+          <span class="step-num">04 · VALIDATE</span>
+          <strong>사용성 테스트 검증</strong>
+          <p>실제 유저 테스트를 통해 이탈률과 완료율을 수치로 증명합니다.</p>
+        </button>
+      </div>
+
+      <div id="stepDetailBox" class="step-detail-box">
+        <strong class="accent-text">[STEP 01]</strong>
+        "왜 여행지를 고르는데 15분이나 걸릴까?"라는 질문에서 Pic-Tour가 출발했고, "손을 쓰지 못하는 상황"에서 유니버설 디자인이 시작되었습니다.
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact-section" class="container reveal footer-block">
+    <div class="footer-banner">
+      <div>
+        <div class="stamp-badge">ARRIVAL · READY FOR COLLABORATION</div>
+        <h2 class="footer-title">다음 디자인 여정에 함께 탑승해 보실래요?</h2>
+        <p class="footer-sub">성신여자대학교 서비스디자인공학과 김은지 · UI/UX · AI Service Prototyping</p>
+      </div>
+
+      <div class="footer-actions">
+        <a href="mailto:07eunji@gmail.com" id="copyEmailBtn" class="btn-primary">07eunji@gmail.com 문의</a>
+        <a href="#portal-track" id="backToTopBtn" class="btn-outline">탑승권 다시 보기 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="top-btn" type="button" class="floating-top-btn">↑</button>
+
+  <div id="caseModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span id="modalGate" class="eyebrow"></span>
+          <h3 id="modalTitle" class="modal-title"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="modal-close">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <span id="modalMetrics" class="modal-metrics"></span>
+        <button id="modalDoneBtn" type="button" class="btn-dark">티켓 닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastMsg" class="toast-msg">이메일 창을 열었습니다! (07eunji@gmail.com)</div>
+
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
